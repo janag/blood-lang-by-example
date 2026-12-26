@@ -1,5 +1,5 @@
 {
-  "intro": "A task is a piece of work that can run next to other work. With a thread pool on a computer with many cores, tasks run at the same time. On WebAssembly, in the browser, they run one after another, but the code is the same.",
+  "intro": "A task is a piece of work that can run next to other work. With a thread pool in a native build, tasks can run at the same time on many cores. This page is a WebAssembly build, where the same code runs its tasks one after another.",
   "notes": [
     {
       "lines": [

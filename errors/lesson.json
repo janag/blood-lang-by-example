@@ -1,5 +1,5 @@
 {
-  "intro": "In Blood, a function that can go wrong says so in its signature, after `fails`. The compiler then makes every caller either handle the error or pass it on, so no error is ignored by accident.",
+  "intro": "In Blood, a function that can go wrong says so in its signature, after `fails`. The compiler then makes every caller either handle the error or pass it on, so no error is ignored by accident. There are three ways to deal with one: `?` passes it up, `??` gives a default, and `catch` handles it.",
   "notes": [
     {
       "lines": [
@@ -13,21 +13,21 @@
         14,
         15
       ],
-      "text": "`?` calls `check` and, if it fails, raises the same error from `main`. This is why `main` also lists `TooBig` in its `fails`."
+      "text": "`?` calls `check` and, if it fails, raises the same error from `main`. Use it when the caller should decide. This is why `main` also lists `TooBig` in its `fails`."
     },
     {
       "lines": [
         17,
         18
       ],
-      "text": "`catch` after a call handles the error on the spot, so the program goes on. The arm `TooBig { .. }` matches the error and gives `100` as the replacement value."
+      "text": "`catch` after a call handles the error on the spot, so the program goes on. Use it when the error type matters. The arm `TooBig { .. }` matches the error and gives `100` as the replacement value."
     },
     {
       "lines": [
         20,
         20
       ],
-      "text": "`??` is a short form: use this default (`0`) if the call fails. No `try` is needed."
+      "text": "`??` is a short form: use this default (`0`) if the call fails. Use it when any failure has the same answer. No `try` is needed."
     },
     {
       "lines": [

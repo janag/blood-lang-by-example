@@ -29,6 +29,9 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     title.push(" of ")
     title.push("Blood")
     say(title)?
+
+    let cafe = "café"
+    say("$cafe has ${cafe.len()} bytes")?
 }
 
 test "shout works" {

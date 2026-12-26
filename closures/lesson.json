@@ -34,7 +34,7 @@
         24,
         25
       ],
-      "text": "A closure that uses nothing from outside can be stored in a variable of type `fn(u64) -> u64`. A stored `fn` value cannot capture outside variables."
+      "text": "A closure that uses nothing from outside can be stored in a variable of type `fn(u64) -> u64`. A stored `fn` value cannot capture outside variables, unlike the closures above that you pass straight to a call. To keep a callback that needs `step`, pass it as an argument instead."
     }
   ]
 }

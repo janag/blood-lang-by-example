@@ -1,5 +1,5 @@
 {
-  "intro": "Text has the type `str`. Its methods trim, split, search and build text. A length counts bytes, not letters, because some letters need more than one byte.",
+  "intro": "Text has the type `str`. Its methods trim, split, search and build text. A length counts UTF-8 bytes, not letters, because some letters need more than one byte.",
   "notes": [
     {
       "lines": [
@@ -13,7 +13,7 @@
         12,
         14
       ],
-      "text": "`len()` counts bytes, not letters. For plain English the two are the same. In a string, `$clean` inserts a variable and `${clean.len()}` inserts any expression."
+      "text": "`len()` counts UTF-8 bytes. It does not count letters or what a reader sees as one character. For plain English the counts are the same. In a string, `$clean` inserts a variable and `${clean.len()}` inserts any expression."
     },
     {
       "lines": [
@@ -49,6 +49,13 @@
         31
       ],
       "text": "`push` adds text to the end of a `str`. `title` is a `let` variable, so it can change. It grows to `Tour of Blood`."
+    },
+    {
+      "lines": [
+        33,
+        34
+      ],
+      "text": "`é` takes two bytes in UTF-8, so `café` has 4 letters but `len()` gives 5. Use `len()` for sizes and byte positions, such as the result of `find`."
     }
   ]
 }

@@ -27,7 +27,7 @@
         11,
         13
       ],
-      "text": "A function can call itself. `factorial` stops when `n` is 1 or less. If it did not stop, it would run for ever."
+      "text": "A function can call itself. `factorial` stops when `n` is 1 or less. If it did not stop, it would run for ever. A `u64` holds 20! but not 21!, so `factorial(21)` stops the program with an overflow error. `std.u64.checked_mul(a, b)` fails with `std.Overflow` instead, and lesson 11 shows how to handle a failure."
     },
     {
       "lines": [

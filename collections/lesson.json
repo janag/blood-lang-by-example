@@ -1,12 +1,12 @@
 {
-  "intro": "A `Vec` is a list that can grow. A `Map` finds a value by its key. A `for` loop visits each item in turn.",
+  "intro": "A `Vec<T>` is a list that can grow, and it owns its items. A `Map` finds a value by its key. A `for` loop visits each item in turn.",
   "notes": [
     {
       "lines": [
         3,
         9
       ],
-      "text": "`[u64]` is a borrowed view of a list: the function can read it but not keep it. `for x in xs` visits each item, and `sum += x` adds it to the total. Blood infers that `sum` is a `u64`."
+      "text": "`[u64]` is a borrowed view of a list: the function can read it but not keep it, so you can pass a `Vec<u64>` and still use it afterwards. A `Vec<u64>` owns its items. `move scores` would hand that ownership to another function, as lesson 10 shows. `for x in xs` visits each item, and `sum += x` adds it to the total. Blood infers that `sum` is a `u64`."
     },
     {
       "lines": [
