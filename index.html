@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill='%23c8343f' d='M12 1C12 1 2 14 2 21a10 10 0 0 0 20 0C22 14 12 1 12 1z'/%3E%3C/svg%3E">
+<title>A Tour of Blood</title>
+<script>
+  document.documentElement.dataset.theme = localStorage.getItem("theme")
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<style>
+  :root { color-scheme: light; --bg:#fff; --fg:#1b1b1f; --mut:#6b6b76; --card:#f4f4f7; --acc:#b3202a; --btn:#c8343f; --btnh:#a3282f; --err:#c0392b; }
+  :root[data-theme="dark"] { color-scheme: dark; --bg:#16161a; --fg:#e8e8ec; --mut:#9a9aa6; --card:#222228; --acc:#ff5a64; --btn:#c8343f; --btnh:#a3282f; --err:#ff7b6b; }
+  body { margin:0; font:16px/1.55 system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  main { padding:2rem clamp(1rem,3vw,3rem) 4rem; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; }
+  h1 { margin:0 0 .25rem; } h1 a { color:inherit; text-decoration:none; } h1 span { color:#c8343f; }
+  .sub strong { color:#c8343f; font-weight:700; }
+  .drop { height:.9em; width:auto; margin-left:.3em; vertical-align:-.05em; fill:#c8343f; }
+  a { color:var(--acc); }
+  .icon { display:inline-flex; align-items:center; justify-content:center; width:2.1rem; height:2.1rem; padding:0;
+          background:transparent; color:var(--mut); border:1px solid var(--card); border-radius:6px; cursor:pointer; }
+  .icon:hover { color:var(--fg); background:var(--card); }
+  .icon svg { width:1.1rem; height:1.1rem; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #theme .moon, :root[data-theme="dark"] #theme .sun { display:none; }
+  :root[data-theme="dark"] #theme .moon { display:block; }
+  .sub { color:var(--mut); margin:.5rem 0 1.25rem; }
+  .sub a { white-space:nowrap; }
+  pre, code { font:14px/1.5 ui-monospace,Menlo,monospace; }
+  pre { background:var(--card); padding:.6rem 1rem; border-radius:8px; overflow:auto; margin:0; }
+  p code { background:var(--card); padding:.1em .35em; border-radius:4px; }
+  #lessons { padding-left:1.5rem; } #lessons li { margin:.4rem 0; font-size:1.1rem; }
+  .intro { margin:0 0 .5rem; }
+  .row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:2.5rem; align-items:stretch; margin-top:1rem; }
+  .panel { display:flex; flex-direction:column; }
+  .panel #out { flex:1; }
+  @media (max-width:800px) { .row { grid-template-columns:1fr; gap:1rem; } }
+  h3 { margin:1rem 0 .5rem; font-size:1.05rem; display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+  h3 .steps { margin-left:auto; display:flex; align-items:center; gap:.5rem; font-size:.85rem; font-weight:400; color:var(--mut); }
+  .steps button { padding:.2rem .7rem; border:1px solid var(--card); border-radius:6px; background:transparent; color:var(--fg); cursor:pointer; }
+  .steps button:hover { background:var(--card); }
+  #notes { display:flex; flex-direction:column; }
+  .note { display:block; margin:0; padding:.6rem .75rem; border-radius:6px; cursor:pointer; border-left:3px solid transparent; }
+  .note { text-align:left; }
+  .note span > code:first-child { margin-left:-.35em; }
+  .note b { display:block; color:var(--mut); font-size:.8rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding-top:.15rem; }
+  .note:hover, .note.on { background:var(--card); }
+  .note.on { border-left-color:var(--acc); }
+  .l { cursor:pointer; }
+  .kbd { font-size:.8rem; color:var(--mut); margin-top:1.5rem; }
+  .code { position:relative; }
+  .code .icon { position:absolute; top:.5rem; right:.5rem; background:var(--card); }
+  .panel { background:var(--card); border-radius:8px; padding:.6rem 0 1rem; }
+  .panel pre { background:transparent; }
+  .code pre { padding:.5rem 3rem .5rem 0; counter-reset:ln; }
+  .code .icon { top:.3rem; right:.75rem; background:var(--bg); }
+  .panel .bar { padding:0 1rem; margin:.5rem 0 .75rem; border-top:1px solid color-mix(in srgb, var(--mut) 25%, transparent); padding-top:1rem; }
+  .panel #out { background:var(--bg); margin:0 1rem; border-radius:6px; }
+  .panel .hint { margin:.75rem 1rem 0; }
+  .l { display:block; white-space:pre-wrap; overflow-wrap:anywhere; counter-increment:ln; padding-left:3.2rem; position:relative; min-height:1.5em; }
+  .l::before { content:counter(ln); position:absolute; left:0; width:2.2rem; text-align:right; color:var(--mut); opacity:.7; }
+  .t-k { color:#af00db; } .t-s { color:#a31515; } .t-n { color:#098658; } .t-t { color:#267f99; }
+  .t-f { color:#795e26; } .t-c { color:#008000; font-style:italic; } .t-v { color:#0070c1; }
+  :root[data-theme="dark"] .t-k { color:#c586c0; } :root[data-theme="dark"] .t-s { color:#ce9178; }
+  :root[data-theme="dark"] .t-n { color:#b5cea8; } :root[data-theme="dark"] .t-t { color:#4ec9b0; }
+  :root[data-theme="dark"] .t-f { color:#dcdcaa; } :root[data-theme="dark"] .t-c { color:#6a9955; }
+  :root[data-theme="dark"] .t-v { color:#4fc1ff; }
+  .l.hl { background:color-mix(in srgb, var(--fg) 12%, transparent); }
+  .l.pin { background:color-mix(in srgb, var(--acc) 16%, transparent); box-shadow:inset 3px 0 var(--acc); }
+  .bar { display:flex; align-items:center; gap:.75rem; margin:0 0 .75rem; }
+  button { font:inherit; }
+  #run { padding:.4rem 1.1rem; border:0; border-radius:6px; background:var(--btn); color:#fff; cursor:pointer; }
+  #run:hover:not(:disabled) { background:var(--btnh); }
+  button:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  #run:disabled { opacity:.5; cursor:default; }
+  .meta { color:var(--mut); font-size:.85rem; }
+  #out { padding:1rem; min-height:1.5em; } #out.err { color:var(--err); }
+  #out:empty::before { content:"Output appears here."; color:var(--mut); }
+  .titlebar { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .vt { padding:.25rem .8rem; border:1px solid var(--card); border-radius:6px; background:transparent; color:var(--fg); cursor:pointer; font-size:.85rem; }
+  .vt:hover, .vt[aria-pressed="true"] { background:var(--card); }
+  .solo-only { display:none; }
+  .row.solo { grid-template-columns:1fr; }
+  .row.solo > .left { display:none; }
+  .row.solo .solo-only { display:block; }
+  .tip { position:absolute; left:3.2rem; z-index:2; max-width:min(40rem,90%); padding:.55rem .8rem; background:var(--bg); color:var(--fg);
+    border:1px solid var(--acc); border-radius:6px; box-shadow:0 4px 14px rgb(0 0 0 / .25); pointer-events:none; display:none; }
+  .tip b { display:block; color:var(--mut); font-size:.75rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; }
+  :root[data-theme="dark"] .tip { background:#fff; color:#111; }
+  :root[data-theme="dark"] .tip b { color:#555; }
+  nav.pn { display:flex; justify-content:space-between; margin-top:2rem; }
+  nav.pn a { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1><a href="#">A Tour of <span>Blood</span><svg class="drop" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1C12 1 2 14 2 21a10 10 0 0 0 20 0C22 14 12 1 12 1z"/></svg></a></h1>
+      <p class="sub">Blood is a <strong>fast</strong>, <strong>memory-safe</strong> language with <strong>typed effects</strong> and <strong>no garbage collector</strong>. <strong>Kit Langton</strong> created it.
+        Each program here is compiled to WebAssembly and runs in your browser.
+        More at <a href="https://blood-lang.org/">blood-lang.org</a>.</p>
+    </div>
+    <button class="icon" id="theme" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <div id="view"></div>
+</main>
+
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const view = $("view");
+
+// Minimal WASI preview1: only what Blood's wasip1 output needs for stdout.
+class ExitSignal { constructor(code) { this.code = code; } }
+
+function makeWasi(getMemory, write) {
+  const dec = new TextDecoder();
+  return {
+    wasi_snapshot_preview1: {
+      fd_write(fd, iovs, iovsLen, nwrittenPtr) {
+        const mem = getMemory(), dv = new DataView(mem.buffer);
+        let total = 0;
+        for (let i = 0; i < iovsLen; i++) {
+          const ptr = dv.getUint32(iovs + i * 8, true);
+          const len = dv.getUint32(iovs + i * 8 + 4, true);
+          if (fd === 1 || fd === 2) write(dec.decode(new Uint8Array(mem.buffer, ptr, len), { stream: true }), fd === 2);
+          total += len;
+        }
+        dv.setUint32(nwrittenPtr, total, true);
+        return 0;
+      },
+      proc_exit(code) { throw new ExitSignal(code); },
+    },
+  };
+}
+
+async function run(wasmBytes, out) {
+  let memory;
+  const imports = makeWasi(() => memory, (text, isErr) => {
+    const span = document.createElement("span");
+    if (isErr) span.className = "err";
+    span.textContent = text;
+    out.append(span);
+  });
+  const { instance } = await WebAssembly.instantiate(wasmBytes, imports);
+  memory = instance.exports.memory;
+  try { instance.exports._start(); return 0; }
+  catch (e) { if (e instanceof ExitSignal) return e.code; throw e; }
+}
+
+// Build an element; children are strings (text) or nodes. No innerHTML.
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids);
+  return n;
+}
+// Text with `code` spans -> nodes.
+const rich = (t) => t.split("`").map((s, i) => (i % 2 ? el("code", {}, s) : s));
+
+// Colour one line of Blood source. Lines never span a token, so a per-line pass is enough.
+const KEYWORDS = new Set("namespace pub priv fn let if else match is for in loop continue while return fail try catch needs fails provide service layer default struct enum test assert move mut linear import use defer errdefer ensures as".split(" "));
+const TOKEN = /(\/\/.*)|("(?:[^"\\]|\\.)*")|(\b\d[\d_]*\b)|(\.?[A-Za-z_][A-Za-z0-9_]*)/g;
+function highlight(line) {
+  const out = [];
+  let last = 0;
+  for (const m of line.matchAll(TOKEN)) {
+    if (m.index > last) out.push(line.slice(last, m.index));
+    const [text, comment, str, num, word] = m;
+    let cls = null;
+    if (comment) cls = "c";
+    else if (str) cls = "s";
+    else if (num) cls = "n";
+    else if (word.startsWith(".")) cls = /^\.[A-Z]/.test(word) ? "v" : null;
+    else if (KEYWORDS.has(word)) cls = "k";
+    else if (/^[A-Z]/.test(word) || /^[ui](8|16|32|64)$|^(str|bool|f32|f64)$/.test(word)) cls = "t";
+    else if (line[m.index + text.length] === "(") cls = "f";
+    out.push(cls ? el("span", { class: `t-${cls}` }, text) : text);
+    last = m.index + text.length;
+  }
+  if (last < line.length) out.push(line.slice(last));
+  return out.length ? out : [" "];
+}
+
+const ICON_COPY = '<svg class="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+  + '<svg class="done" viewBox="0 0 24 24" style="display:none"><path d="M20 6 9 17l-5-5"/></svg>';
+
+const lessons = await fetch("lessons.json").then((r) => r.json());
+
+function showIndex() {
+  document.title = "A Tour of Blood";
+  view.replaceChildren(
+    el("h2", {}, "Lessons"),
+    el("ol", { id: "lessons" }, ...lessons.map((l) => el("li", {}, el("a", { href: `#${l.slug}` }, l.title)))),
+  );
+}
+
+let stepKeys = null, runNow = null;
+async function showLesson(i) {
+  stepKeys = runNow = null;
+  const lesson = lessons[i], slug = lesson.slug;
+  document.title = `${lesson.title} · A Tour of Blood`;
+  view.replaceChildren(el("p", { class: "meta" }, "Loading…"));
+  const [source, meta, wasm] = await Promise.all([
+    fetch(`${slug}/main.blood`).then((r) => r.text()),
+    fetch(`${slug}/lesson.json`).then((r) => r.json()),
+    fetch(`${slug}/${slug}.wasm`).then((r) => r.arrayBuffer()),
+  ]);
+  // Hide the test blocks unless the lesson teaches them; the tour runs main only.
+  const code = (meta.showTests ? source : source.split(/\n(?=test ")/)[0]).trimEnd() + "\n";
+  const lines = code.split("\n");
+
+  const lineEls = lines.slice(0, -1).map((t) => el("span", { class: "l" }, ...highlight(t)));
+  const ranges = meta.notes.map((n) => n.lines);
+  let pinned = -1;
+  const paint = (hover) => {
+    const show = hover ?? pinned;
+    lineEls.forEach((l, k) => {
+      const [f, t] = ranges[show] || [0, -1];
+      l.classList.toggle("hl", k + 1 >= f && k + 1 <= t);
+    });
+    noteEls.forEach((n, k) => n.classList.toggle("on", k === (hover ?? pinned)));
+    const solo = row.classList.contains("solo");
+    tip.style.display = solo && show >= 0 ? "block" : "none";
+    if (solo && show >= 0) {
+      tip.replaceChildren(...tipBody[show].map((x) => x.cloneNode(true)));
+      const first = lineEls[ranges[show][0] - 1], last = lineEls[ranges[show][1] - 1], box = tip.parentElement;
+      // First choice: the empty space to the right of the lines, so no code is covered.
+      Object.assign(tip.style, { left: "auto", right: "4rem", maxWidth: "26rem", top: `${first.offsetTop}px` });
+      const x0 = box.getBoundingClientRect().left;
+      let edge = 0;
+      lineEls.forEach((l) => {
+        if (l.offsetTop < first.offsetTop + tip.offsetHeight && l.offsetTop + l.offsetHeight > first.offsetTop) {
+          const rg = document.createRange(); rg.selectNodeContents(l);
+          edge = Math.max(edge, rg.getBoundingClientRect().right - x0);
+        }
+      });
+      if (edge + 16 > box.clientWidth - 64 - tip.offsetWidth) {
+        // A long line is in the way: go under the lines, or above them when there is no room.
+        Object.assign(tip.style, { left: "3.2rem", right: "auto", maxWidth: "min(40rem,90%)" });
+        const below = last.offsetTop + last.offsetHeight + 4;
+        tip.style.top = `${below + tip.offsetHeight > box.clientHeight ? first.offsetTop - tip.offsetHeight - 4 : below}px`;
+      }
+    }
+  };
+  const pin = (k, scroll) => {
+    pinned = (k + ranges.length) % ranges.length;
+    paint();
+    if (scroll === "note") noteEls[pinned].scrollIntoView({ block: "nearest", behavior: "smooth" });
+    count.textContent = `${pinned + 1} / ${ranges.length}`;
+  };
+  const noteEls = meta.notes.map(({ lines: [from, to], text }, k) => {
+    const n = el("p", { class: "note" }, el("b", {}, from === to ? `Line ${from}` : `Lines ${from}–${to}`), el("span", {}, ...rich(text)));
+    n.onmouseenter = () => paint(k); n.onmouseleave = () => paint();
+    n.onclick = () => pin(k);
+    return n;
+  });
+  const tipBody = meta.notes.map(({ lines: [from, to], text }) => [el("b", {}, from === to ? `Line ${from}` : `Lines ${from}–${to}`), el("span", {}, ...rich(text))]);
+  const tip = el("div", { class: "tip", role: "tooltip" });
+  const count = el("span", {}, `– / ${ranges.length}`);
+  const noteAt = (line) => ranges.findIndex(([f, t]) => line >= f && line <= t);
+  lineEls.forEach((l, k) => {
+    l.onmouseenter = () => { const j = noteAt(k + 1); if (j >= 0) paint(j); };
+    l.onmouseleave = () => paint();
+    l.onclick = () => { const j = noteAt(k + 1); if (j >= 0) pin(j, "note"); };
+  });
+  const prevBtn = el("button", { title: "Previous (←)" }, "← Prev"), nextBtn = el("button", { title: "Next (→)" }, "Next →");
+  prevBtn.onclick = () => pin(pinned < 0 ? ranges.length - 1 : pinned - 1);
+  nextBtn.onclick = () => pin(pinned + 1);
+  stepKeys = (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); nextBtn.click(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn.click(); }
+  };
+  const copy = el("button", { class: "icon", "aria-label": "Copy code", title: "Copy code" });
+  copy.innerHTML = ICON_COPY;
+
+  const run_ = el("button", { id: "run" }, "Run");
+  const status = el("span", { class: "meta" });
+  const out = el("pre", { id: "out" });
+
+  const prev = lessons[i - 1], next = lessons[i + 1];
+  const row = el("div", { class: "row" });
+  const vt = el("button", { class: "vt", title: "Hide the notes and show each one as a tooltip" }, "Code only");
+  const setSolo = (on) => {
+    row.classList.toggle("solo", on);
+    vt.setAttribute("aria-pressed", String(on));
+    localStorage.setItem("solo", on ? "1" : "");
+    paint();
+  };
+  vt.onclick = () => setSolo(!row.classList.contains("solo"));
+  view.replaceChildren(
+    el("p", {}, el("a", { href: "#" }, "← All lessons")),
+    el("div", { class: "titlebar" }, el("h2", {}, `${i + 1}. ${lesson.title}`), vt),
+    row);
+  row.append(
+      el("div", { class: "left" },
+        el("p", { class: "intro" }, ...rich(meta.intro)),
+        el("h3", {}, "Line by line", el("span", { class: "steps" }, prevBtn, count, nextBtn)),
+        el("div", { id: "notes" }, ...noteEls),
+        el("p", { class: "kbd" }, "Click a line or a note to pin it. ← → step through the notes. Ctrl+Enter runs the program.")),
+      el("div", { class: "panel" },
+        el("div", { class: "code" }, el("pre", {}, ...lineEls), copy, tip),
+        el("div", { class: "bar" }, run_, status),
+        out,
+        el("p", { class: "meta hint solo-only" }, "Hover or tap a line to read its note. ← → step through the notes."),
+        el("p", { class: "meta hint" }, "Copy the code to run it on your machine with ", el("code", {}, "blood run"), ".")));
+  view.append(
+    el("nav", { class: "pn" },
+      prev ? el("a", { href: `#${prev.slug}` }, `← ${prev.title}`) : el("span"),
+      next ? el("a", { href: `#${next.slug}` }, `Next: ${next.title} →`) : el("span")));
+  setSolo(localStorage.getItem("solo") === "1");
+
+  copy.onclick = async () => {
+    await navigator.clipboard.writeText(code);
+    const [c, d] = copy.querySelectorAll("svg");
+    c.style.display = "none"; d.style.display = "";
+    setTimeout(() => { c.style.display = ""; d.style.display = "none"; }, 1500);
+  };
+  runNow = () => run_.click();
+  run_.onclick = async () => {
+    run_.disabled = true;
+    out.className = ""; out.textContent = "";
+    const t0 = performance.now();
+    try {
+      const exit = await run(wasm, out);
+      status.textContent = `exit ${exit} · ${(performance.now() - t0).toFixed(1)} ms · ${wasm.byteLength} bytes of wasm`;
+    } catch (e) {
+      out.className = "err";
+      out.textContent = String(e);
+    }
+    run_.disabled = false;
+  };
+}
+
+async function route() {
+  const slug = location.hash.slice(1);
+  const i = lessons.findIndex((l) => l.slug === slug);
+  if (i < 0) showIndex();
+  else await showLesson(i);
+  window.scrollTo(0, 0);
+}
+addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && runNow) { e.preventDefault(); runNow(); }
+  else stepKeys?.(e);
+});
+addEventListener("hashchange", route);
+route();
+
+$("theme").onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+};
+</script>
+</body>
+</html>
