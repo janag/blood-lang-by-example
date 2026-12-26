@@ -1,0 +1,40 @@
+{
+  "intro": "JSON is a text format that programs use to share data. Add `@derive(std.Json)` to a type, and Blood writes the code for you. Then `encode` turns a value into JSON text, and `decode` turns the text back into a value.",
+  "notes": [
+    {
+      "lines": [
+        7,
+        11
+      ],
+      "text": "`@derive(std.Json)` makes Blood write the JSON code for `Creator`. You do not write it by hand."
+    },
+    {
+      "lines": [
+        13,
+        13
+      ],
+      "text": "Decoding can fail, because the text may not be JSON. So `main` lists `std.json.Bad` in `fails`."
+    },
+    {
+      "lines": [
+        14,
+        16
+      ],
+      "text": "`encode` returns the JSON text. Each field name becomes a key, for example `\"name\"`."
+    },
+    {
+      "lines": [
+        18,
+        19
+      ],
+      "text": "`decode` must know what type to make. Here the type comes from `let back: Creator`. The `?` passes a failure up."
+    },
+    {
+      "lines": [
+        21,
+        24
+      ],
+      "text": "The text `{ not json }` is not valid, so `decode` fails with `std.json.Bad`. `catch` handles it and gives a fallback value."
+    }
+  ]
+}

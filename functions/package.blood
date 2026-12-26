@@ -1,0 +1,5 @@
+Package {
+    name: "functions"
+    version: "0.1.0"
+    entry: "functions.main"
+}

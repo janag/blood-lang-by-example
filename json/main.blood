@@ -1,0 +1,32 @@
+namespace json
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+@derive(std.Json)
+pub struct Creator {
+    pub name: str
+    pub langs: Vec<str>
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let kit = Creator { name: "Kit Langton", langs: ["Blood"] }
+    let text = std.json.encode(kit)
+    say(text)?
+
+    let back: Creator = std.json.decode(text)?
+    say("decoded ${back.name}, ${back.langs.len()} language")?
+
+    let bad: Creator = std.json.decode("{ not json }") catch {
+        std.json.Bad { .. } => Creator { name: "nobody", langs: [] }
+    }
+    say("fallback is ${bad.name}")?
+}
+
+test "json round trips" {
+    let kit = Creator { name: "Kit", langs: ["Blood"] }
+    let back: Creator = std.json.decode(std.json.encode(kit))?
+    assert back.name == "Kit"
+    assert back.langs.len() == 1
+}

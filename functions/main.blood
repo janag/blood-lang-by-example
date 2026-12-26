@@ -1,0 +1,38 @@
+namespace functions
+
+pub fn square(n: u64) -> u64 {
+    n * n
+}
+
+pub fn larger(a: u64, b: u64) -> u64 {
+    if a > b { a } else { b }
+}
+
+pub fn factorial(n: u64) -> u64 {
+    if n <= 1 { 1 } else { n * factorial(n - 1) }
+}
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    say("7 squared is ${square(7)}")?
+
+    say("the larger of 3 and 9 is ${larger(3, 9)}")?
+
+    say("5 factorial is ${factorial(5)}")?
+}
+
+test "square works" {
+    assert square(7) == 49
+}
+
+test "larger works" {
+    assert larger(3, 9) == 9
+    assert larger(9, 3) == 9
+}
+
+test "factorial works" {
+    assert factorial(5) == 120
+}

@@ -1,0 +1,40 @@
+{
+  "intro": "A closure is a small function written in the middle of other code, such as `{ n => n + 1 }`. It can read variables from the code around it. You often pass one to another function.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        5
+      ],
+      "text": "`f: u64 -> u64` is a parameter that holds a function. `twice` calls it two times: `f(f(x))`."
+    },
+    {
+      "lines": [
+        12,
+        13
+      ],
+      "text": "`{ n => n + step }` is a closure. `n` is its input. It also reads `step` from the code around it, so `twice(1, ...)` gives 21."
+    },
+    {
+      "lines": [
+        15,
+        17
+      ],
+      "text": "`filter` keeps the items for which the closure gives `true`. Here, scores of 50 or more pass."
+    },
+    {
+      "lines": [
+        19,
+        22
+      ],
+      "text": "The closure reads `me` from outside and drops that name from the list. Two names are left."
+    },
+    {
+      "lines": [
+        24,
+        25
+      ],
+      "text": "A closure that uses nothing from outside can be stored in a variable. Its type is `fn(u64) -> u64`. A closure that uses outside values cannot be stored this way."
+    }
+  ]
+}

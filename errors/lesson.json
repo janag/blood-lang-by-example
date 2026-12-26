@@ -1,0 +1,40 @@
+{
+  "intro": "In Blood, a function that can go wrong says so in its signature, after `fails`. The compiler then makes every caller either handle the error or pass it on, so no error is ignored by accident.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        8
+      ],
+      "text": "`check` can fail, so its signature says `fails { TooBig }`. `fail TooBig { n }` stops the function and returns that error instead of a number. `@derive(Copy, Show)` lets Blood copy and print the error."
+    },
+    {
+      "lines": [
+        14,
+        15
+      ],
+      "text": "`?` calls `check` and, if it fails, makes `main` stop at once and return the same error. This is why `main` also lists `TooBig` in its `fails`."
+    },
+    {
+      "lines": [
+        17,
+        18
+      ],
+      "text": "`catch` after a call handles the error on the spot, so the program goes on. The arm `TooBig { .. }` matches the error and gives `100` as the replacement value."
+    },
+    {
+      "lines": [
+        20,
+        20
+      ],
+      "text": "`??` is a short form: use this default (`0`) if the call fails. No `try` is needed."
+    },
+    {
+      "lines": [
+        22,
+        26
+      ],
+      "text": "For more than one line, wrap the code in `try { … } catch { … }`. A `catch` arm can read the error's fields. `TooBig { n }` takes the number that was too big, so the message can show it."
+    }
+  ]
+}

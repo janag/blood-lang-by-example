@@ -1,0 +1,47 @@
+{
+  "intro": "`defer` runs a line when the function ends, so you do not forget to clean up. `errdefer` runs only when the function ends with an error, for example to undo half-finished work.",
+  "notes": [
+    {
+      "lines": [
+        7,
+        12
+      ],
+      "text": "`approve` is a check that fails for any code that is not `0`. We use it to make `work` succeed or fail."
+    },
+    {
+      "lines": [
+        14,
+        16
+      ],
+      "text": "`defer say(\"close\")?` waits until `work` ends. It then runs on every path, success or failure. Use it for things that must always close."
+    },
+    {
+      "lines": [
+        17,
+        17
+      ],
+      "text": "`errdefer` runs only if `work` ends with an error. Cleanup code has nowhere to send its own error, so `?? ()` ignores it."
+    },
+    {
+      "lines": [
+        18,
+        19
+      ],
+      "text": "If `approve` fails, `work` stops here and `done` never prints. The deferred lines still run, last one first."
+    },
+    {
+      "lines": [
+        22,
+        24
+      ],
+      "text": "With code `0`, nothing fails. The output is `open`, `done`, `close`."
+    },
+    {
+      "lines": [
+        25,
+        30
+      ],
+      "text": "With code `7`, `approve` fails. The output is `open`, `rolled back`, `close`. Then `catch` handles the error and prints the code."
+    }
+  ]
+}

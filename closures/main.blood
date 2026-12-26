@@ -1,0 +1,31 @@
+namespace closures
+
+pub fn twice(x: u64, f: u64 -> u64) -> u64 {
+    f(f(x))
+}
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let step: u64 = 10
+    say("twice from 1 is ${twice(1, { n => n + step })}")?
+
+    let scores: Vec<u64> = [90, 45, 72, 30]
+    let passed = scores.filter { s => s >= 50 }
+    say("${passed.len()} of ${scores.len()} passed")?
+
+    let me = "Kit"
+    let team: Vec<str> = ["Kit", "Ada", "Lin"]
+    let others = team.filter { n => n != me }
+    say("$me works with ${others.len()} others")?
+
+    let double: fn(u64) -> u64 = { x => x * 2 }
+    say("double 21 is ${double(21)}")?
+}
+
+test "twice works" {
+    assert twice(1, { n => n + 10 }) == 21
+    assert twice(3, { n => n * n }) == 81
+}

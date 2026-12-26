@@ -1,0 +1,40 @@
+{
+  "intro": "A `Vec` is a list that can grow. A `Map` finds a value by its key. A `for` loop visits each item in turn.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        9
+      ],
+      "text": "`[u64]` is a borrowed view of a list: the function can read it but not keep it. `for x in xs` visits each item, and `sum += x` adds it to the total."
+    },
+    {
+      "lines": [
+        16,
+        17
+      ],
+      "text": "`Vec<u64>` is a list of numbers. It starts from the list `[90, 72, 85]`. `push` adds one more item at the end."
+    },
+    {
+      "lines": [
+        20,
+        22
+      ],
+      "text": "`0..scores.len()` counts from 0 up to, but not including, the length. `scores[i]` reads the item at position `i`. The first item is at 0. An index past the end stops the program."
+    },
+    {
+      "lines": [
+        24,
+        26
+      ],
+      "text": "A `Map<str, u64>` pairs a text key with a number. `insert` adds a pair, such as `kit` and `36`."
+    },
+    {
+      "lines": [
+        28,
+        31
+      ],
+      "text": "`lookup` returns an `Option`, because the key may not be there. Use `is .Some(n)` to take the value out, or `?? 0` to use a default."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "intro": "`let` gives a name to a value. Blood works out most types for you, and you can write a type when you want to be exact.",
+  "notes": [
+    {
+      "lines": [
+        1,
+        1
+      ],
+      "text": "The namespace for this file."
+    },
+    {
+      "lines": [
+        3,
+        6
+      ],
+      "text": "`banner` takes two `str` values and a `u64` (a whole number, 0 or more), and returns a `str`. In a string, `$name` inserts a value and `${...}` inserts a calculation."
+    },
+    {
+      "lines": [
+        8,
+        8
+      ],
+      "text": "The same `main` as lesson 1: it uses the terminal and can fail to write."
+    },
+    {
+      "lines": [
+        9,
+        11
+      ],
+      "text": "`let` makes a variable. Blood sees that the first two are text, so they need no type. The third has a type written out: `u64`, an unsigned 64-bit number."
+    },
+    {
+      "lines": [
+        12,
+        12
+      ],
+      "text": "Print what `banner` returns. `?` stops `main` if the write fails."
+    },
+    {
+      "lines": [
+        13,
+        14
+      ],
+      "text": "A variable can change: `count += 1`. There is no `let mut`. Every `let` variable can change."
+    },
+    {
+      "lines": [
+        15,
+        16
+      ],
+      "text": "`$count` puts the new value into the string. The output shows `2`."
+    }
+  ]
+}

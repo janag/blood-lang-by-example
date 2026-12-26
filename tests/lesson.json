@@ -1,0 +1,27 @@
+{
+  "intro": "A `test` block is code that checks your code. It lives in the same file, and `blood test` runs it for you. A failed test shows you a bug before your users find it.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        9
+      ],
+      "text": "Two small functions to check. `grade` turns a score into a word."
+    },
+    {
+      "lines": [
+        19,
+        22
+      ],
+      "text": "A `test` has a name in quotes. `assert` fails the test when its condition is false. The test passes only if every `assert` is true."
+    },
+    {
+      "lines": [
+        24,
+        28
+      ],
+      "text": "Each test is separate. One test can fail while the others pass. Run them all with `blood test`."
+    }
+  ],
+  "showTests": true
+}

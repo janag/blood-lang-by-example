@@ -1,0 +1,47 @@
+{
+  "intro": "Numbers have exact sizes, such as `u8` (0 to 255). Turning text into a number can fail. If a result is too big for its size, the program stops with an overflow error, unless you ask for wrapping.",
+  "notes": [
+    {
+      "lines": [
+        7,
+        10
+      ],
+      "text": "`@overflow(wrap)` lets this one function wrap around: after 255 the count goes back to 0, like a clock. Everywhere else, a result that is too big stops the program with an overflow error. Wrapping is useful for hashes."
+    },
+    {
+      "lines": [
+        13,
+        14
+      ],
+      "text": "`parse_u64` turns text into a number. It fails if the text is not a number. `?` passes that failure up, so `main` lists the failures in `fails`."
+    },
+    {
+      "lines": [
+        16,
+        17
+      ],
+      "text": "`?? 0` means: if the parse fails, use `0`. `abc` is not a number, so `bad` is `0`."
+    },
+    {
+      "lines": [
+        19,
+        23
+      ],
+      "text": "`clamp` keeps a value inside a range: 140 becomes 100. `max` picks the larger value. The `: u64` tells Blood the type of the number."
+    },
+    {
+      "lines": [
+        25,
+        26
+      ],
+      "text": "`200 * 31 + 7` is 6207. A `u8` holds only up to 255, so the result wraps to 63. Without `@overflow(wrap)`, this would stop the program."
+    },
+    {
+      "lines": [
+        28,
+        29
+      ],
+      "text": "`to_f64` turns a whole number into a decimal number, so `36` divided by `100.0` gives `0.36`."
+    }
+  ]
+}

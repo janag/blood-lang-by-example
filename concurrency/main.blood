@@ -1,0 +1,27 @@
+namespace concurrency
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+priv fn square(n: u64) -> u64 {
+    n * n
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.tasks.PoolTasks } {
+        let nums: Vec<u64> = [1, 2, 3, 4]
+        let squares = std.tasks.par_map(nums, { n => square(n) })
+        say("squares: ${std.text.show(squares)}")?
+        let total = scope {
+            let a = fork { square(5) }
+            let b = fork { square(6) }
+            a.join_ok() + b.join_ok()
+        }
+        say("total: $total")?
+    }
+}
+
+test "square works" {
+    assert square(3) == 9
+}

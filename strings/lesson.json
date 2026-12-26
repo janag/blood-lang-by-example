@@ -1,0 +1,54 @@
+{
+  "intro": "Text has the type `str`. Its methods trim, split, search and build text. A length counts bytes, not letters, because some letters need more than one byte.",
+  "notes": [
+    {
+      "lines": [
+        7,
+        9
+      ],
+      "text": "`trim` removes spaces at both ends. `replace` swaps one piece of text for another. Both return a new `str`. The old one does not change."
+    },
+    {
+      "lines": [
+        12,
+        14
+      ],
+      "text": "`len()` counts bytes, not letters. For plain English the two are the same. `[$clean]` puts a value inside a string."
+    },
+    {
+      "lines": [
+        16,
+        17
+      ],
+      "text": "`split(\" \")` cuts the text at each space and returns a `Vec<str>`, a list of text. `words[0]` is the first item. An index past the end stops the program."
+    },
+    {
+      "lines": [
+        19,
+        20
+      ],
+      "text": "`starts_with` and `contains` answer yes or no. Their type is `bool`, which is `true` or `false`."
+    },
+    {
+      "lines": [
+        22,
+        23
+      ],
+      "text": "`find` returns the position of the text. It fails if the text is not there. `?? 0` uses `0` in that case."
+    },
+    {
+      "lines": [
+        25,
+        26
+      ],
+      "text": "`std.text.join` is the reverse of `split`. It puts the separator between the items."
+    },
+    {
+      "lines": [
+        28,
+        31
+      ],
+      "text": "`push` adds text to the end of a `str`. The `title` variable grows to `Tour of Blood`."
+    }
+  ]
+}

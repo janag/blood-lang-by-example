@@ -1,0 +1,5 @@
+Package {
+    name: "concurrency"
+    version: "0.1.0"
+    entry: "concurrency.main"
+}

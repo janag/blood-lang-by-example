@@ -1,0 +1,47 @@
+{
+  "intro": "A struct keeps related values together under one name. An enum is one of a fixed list of choices, and a choice can carry data.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        7
+      ],
+      "text": "A `struct` lists named fields. `pub` lets other files read a field. `height: u64 = 1` gives `height` a default, so you may leave it out. `@derive(Copy)` tells Blood to copy a `Rect` instead of moving it. This is fine for a small type (lesson 10 explains moving)."
+    },
+    {
+      "lines": [
+        9,
+        11
+      ],
+      "text": "`Rect.area` takes a `Rect` first, so it works as a method: write `room.area()`. A method is a function that belongs to a type."
+    },
+    {
+      "lines": [
+        13,
+        18
+      ],
+      "text": "An `enum` lists its variants: `Red`, `Green` and `Wait`. `Wait` carries a number of seconds. `@derive(Show)` lets Blood print the enum. Here it is next to `Copy`."
+    },
+    {
+      "lines": [
+        25,
+        26
+      ],
+      "text": "Build a struct with braces and name each field. `4 * 3` gives an area of 12."
+    },
+    {
+      "lines": [
+        28,
+        29
+      ],
+      "text": "Leave out `height` and the default applies, so the area is `5 * 1 = 5`."
+    },
+    {
+      "lines": [
+        31,
+        33
+      ],
+      "text": "Printing an enum shows its type and variant, such as `Light.Wait { seconds: 30 }`."
+    }
+  ]
+}

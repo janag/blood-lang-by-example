@@ -1,0 +1,34 @@
+namespace numbers
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+@overflow(wrap)
+priv fn hash_step(h: u8, byte: u8) -> u8 {
+    h * 31 + byte
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let age = std.num.parse_u64("36")?
+    say("parsed $age")?
+
+    let bad = std.num.parse_u64("abc") ?? 0
+    say("bad input gives $bad")?
+
+    let score: u64 = 140
+    say("clamped ${std.num.clamp(score, 0, 100)}")?
+
+    let small: u64 = 3
+    say("larger of 3 and 9 is ${std.num.max(small, 9)}")?
+
+    let wrapped = hash_step(200, 7)
+    say("wrapping math gives $wrapped")?
+
+    let ratio = age.to_f64() / 100.0
+    say("ratio is $ratio")?
+}
+
+test "hash wraps" {
+    assert hash_step(200, 7) == 63
+}

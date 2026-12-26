@@ -1,0 +1,65 @@
+namespace matching
+
+@derive(Copy)
+pub enum Coin {
+    Penny
+    Nickel
+    Dime
+    Quarter
+}
+
+pub fn cents(coin: Coin) -> u64 {
+    match coin {
+        .Penny => 1
+        .Nickel => 5
+        .Dime => 10
+        .Quarter => 25
+    }
+}
+
+pub fn size(n: Option<u64>) -> str {
+    match n {
+        .Some(v) if v > 100 => "big"
+        .Some(_) => "small"
+        .None => "none"
+    }
+}
+
+pub fn or_zero(n: Option<u64>) -> u64 {
+    let .Some(v) = n else { return 0 }
+    v
+}
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    say("a dime is ${cents(Coin.Dime)} cents")?
+
+    say("250 is ${size(.Some(250))}")?
+    say("7 is ${size(.Some(7))}")?
+    say("nothing is ${size(.None)}")?
+
+    let found: Option<u64> = .Some(42)
+    if found is .Some(v) {
+        say("found $v")?
+    }
+
+    say("or_zero of nothing is ${or_zero(.None)}")?
+}
+
+test "coins works" {
+    assert cents(Coin.Quarter) == 25
+}
+
+test "sizes works" {
+    assert size(.Some(250)) == "big"
+    assert size(.Some(7)) == "small"
+    assert size(.None) == "none"
+}
+
+test "or_zero works" {
+    assert or_zero(.Some(5)) == 5
+    assert or_zero(.None) == 0
+}

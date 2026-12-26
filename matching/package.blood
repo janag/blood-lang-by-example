@@ -1,0 +1,5 @@
+Package {
+    name: "matching"
+    version: "0.1.0"
+    entry: "matching.main"
+}

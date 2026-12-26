@@ -1,0 +1,36 @@
+namespace strings
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+priv fn shout(text: str) -> str {
+    text.trim().replace("blood", "Blood")
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let line = "  a tour of blood  "
+    let clean = shout(line)
+    say("[$clean] has ${clean.len()} bytes")?
+
+    let words = clean.split(" ")
+    say("${words.len()} words, first is ${words[0]}")?
+
+    say("starts with a: ${clean.starts_with("a")}")?
+    say("has Blood: ${clean.contains("Blood")}")?
+
+    let at = clean.find("Blood") ?? 0
+    say("Blood begins at byte $at")?
+
+    let joined = std.text.join(words, "-")
+    say(joined)?
+
+    let title = "Tour"
+    title.push(" of ")
+    title.push("Blood")
+    say(title)?
+}
+
+test "shout works" {
+    assert shout("  blood ") == "Blood"
+}

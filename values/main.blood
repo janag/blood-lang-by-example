@@ -1,0 +1,20 @@
+namespace values
+
+pub fn banner(language: str, creator: str, year: u64) -> str {
+    let next = year + 1
+    "$language $year by $creator, next year is $next\n"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let language = "Blood"
+    let creator = "Kit Langton"
+    let year: u64 = 2026
+    std.sys.Stdio.write_out(banner(language, creator, year))?
+    let count: u64 = 1
+    count += 1
+    std.sys.Stdio.write_out("count is $count\n")?
+}
+
+test "builds the banner" {
+    assert banner("Blood", "Kit Langton", 2026) == "Blood 2026 by Kit Langton, next year is 2027\n"
+}

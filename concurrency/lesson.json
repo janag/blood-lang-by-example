@@ -1,0 +1,40 @@
+{
+  "intro": "A task is a piece of work that can run next to other work. On a computer with many cores, tasks run at the same time. In the browser they run one after another, but the code is the same.",
+  "notes": [
+    {
+      "lines": [
+        7,
+        9
+      ],
+      "text": "A plain function. Any function can run inside a task."
+    },
+    {
+      "lines": [
+        12,
+        12
+      ],
+      "text": "`provide { std.tasks.PoolTasks }` chooses how tasks run. It works like the layers in lesson 14. Inside the block, tasks are ready to use."
+    },
+    {
+      "lines": [
+        13,
+        15
+      ],
+      "text": "`par_map` runs the function on each item of the list. The results keep the order of the input."
+    },
+    {
+      "lines": [
+        16,
+        20
+      ],
+      "text": "`fork` starts a task. `scope` waits for every task inside it before it ends. `join_ok` gets a task's result."
+    },
+    {
+      "lines": [
+        21,
+        21
+      ],
+      "text": "The total is 25 + 36 = 61."
+    }
+  ]
+}

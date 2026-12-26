@@ -1,0 +1,28 @@
+namespace tests
+
+pub fn clamp_score(score: u64) -> u64 {
+    if score > 100 { 100 } else { score }
+}
+
+pub fn grade(score: u64) -> str {
+    if score >= 90 { "A" } else if score >= 50 { "pass" } else { "retry" }
+}
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    say("Kit scored ${clamp_score(130)}, grade ${grade(clamp_score(130))}")?
+}
+
+test "scores are capped" {
+    assert clamp_score(70) == 70
+    assert clamp_score(130) == 100
+}
+
+test "grades follow the cut-offs" {
+    assert grade(95) == "A"
+    assert grade(50) == "pass"
+    assert grade(10) == "retry"
+}

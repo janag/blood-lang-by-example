@@ -1,0 +1,40 @@
+{
+  "intro": "A service is a promise, such as \"something can greet\". A layer is one way to keep that promise. A function lists the services it uses after `needs`. You can swap the layer without changing the function, for example to use a fake in a test.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        5
+      ],
+      "text": "A `service` lists what can be done (`greet`), but not how. `default Greeter.Plain` is the layer to use when you do not choose one."
+    },
+    {
+      "lines": [
+        7,
+        13
+      ],
+      "text": "A `layer` is one real way to do it. `Plain` says \"hi\" and `Loud` shouts. Both keep the same promise, so either one fits."
+    },
+    {
+      "lines": [
+        15,
+        17
+      ],
+      "text": "`needs { Greeter }` says that `welcome` uses the service. It does not say which layer. Because of this, `welcome` works with any layer."
+    },
+    {
+      "lines": [
+        23,
+        24
+      ],
+      "text": "`main` also lists `Greeter` in `needs`. No layer is chosen, so the default, `Greeter.Plain`, prints `hi Kit`."
+    },
+    {
+      "lines": [
+        25,
+        27
+      ],
+      "text": "`provide { Greeter.Loud }` uses another layer for this block only. The same `welcome` call now prints `HI Kit!`."
+    }
+  ]
+}

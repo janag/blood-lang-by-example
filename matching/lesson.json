@@ -1,0 +1,40 @@
+{
+  "intro": "`match` chooses code by the shape of a value. The compiler checks that you covered every case, so you cannot forget one by mistake.",
+  "notes": [
+    {
+      "lines": [
+        3,
+        9
+      ],
+      "text": "A `Coin` is one of four choices. `@derive(Copy)` lets Blood copy a `Coin` instead of moving it, as for `Rect` in lesson 6."
+    },
+    {
+      "lines": [
+        11,
+        18
+      ],
+      "text": "`match` tries each arm in order and returns the first one that fits. If you leave out a `Coin` variant, the program does not compile."
+    },
+    {
+      "lines": [
+        20,
+        26
+      ],
+      "text": "`Option` means \"maybe a value\": `.Some(value)` or `.None`. A guard (`if v > 100`) adds a condition to an arm. The `.Some(_)` arm catches every other number."
+    },
+    {
+      "lines": [
+        28,
+        31
+      ],
+      "text": "`let ... else` takes the value out of `.Some`, or leaves the function early. Here it returns `0` for `.None`. For a plain default, `n ?? 0` is shorter. Use `let ... else` when the early exit needs more than a value."
+    },
+    {
+      "lines": [
+        44,
+        47
+      ],
+      "text": "`if found is .Some(v)` handles one case without a full `match`. Use it when you care about only one case."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+namespace errors
+
+@derive(Copy, Show)
+pub struct TooBig { pub n: u64 }
+
+pub fn check(n: u64) -> u64 fails { TooBig } {
+    if n > 100 { fail TooBig { n } } else { n }
+}
+
+priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, TooBig } {
+    say("ok: ${check(50)?}")?
+
+    let capped = check(500) catch { TooBig { .. } => 100 }
+    say("capped: $capped")?
+
+    say("default: ${check(900) ?? 0}")?
+
+    try {
+        let _ = check(777)?
+    } catch {
+        TooBig { n } => say("Kit says $n is too big")?
+    }
+}
+
+test "check works" {
+    assert check(100)? == 100
+    assert (check(101) ?? 0) == 0
+}

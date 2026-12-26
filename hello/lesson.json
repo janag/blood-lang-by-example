@@ -1,0 +1,33 @@
+{
+  "intro": "Every Blood program starts at a function named `main`. This one prints one line and exits. It also shows two words you will see in every lesson: `needs` and `fails`.",
+  "notes": [
+    {
+      "lines": [
+        1,
+        1
+      ],
+      "text": "A `namespace` is the name of this file's group of code. Other files use it to find what is inside."
+    },
+    {
+      "lines": [
+        3,
+        5
+      ],
+      "text": "`greet` returns a `str` (text). The last expression is the result, so there is no `return` and no semicolon."
+    },
+    {
+      "lines": [
+        7,
+        7
+      ],
+      "text": "`main` is where the program starts. `needs` lists the outside things it uses: here, the terminal (`Stdio`). `fails` lists what can go wrong: here, a write error."
+    },
+    {
+      "lines": [
+        8,
+        9
+      ],
+      "text": "`write_out` prints the text. The `?` means: if the write fails, stop and return that error. If it works, the program exits with code 0."
+    }
+  ]
+}

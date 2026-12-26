@@ -1,0 +1,18 @@
+[
+  {"slug": "hello", "title": "Hello, world"},
+  {"slug": "values", "title": "Values and variables"},
+  {"slug": "numbers", "title": "Numbers and parsing"},
+  {"slug": "strings", "title": "Strings and text"},
+  {"slug": "functions", "title": "Functions"},
+  {"slug": "structs", "title": "Structs and enums"},
+  {"slug": "matching", "title": "Match and patterns"},
+  {"slug": "collections", "title": "Vec, Map and loops"},
+  {"slug": "closures", "title": "Closures"},
+  {"slug": "ownership", "title": "Ownership and borrowing"},
+  {"slug": "errors", "title": "Errors and failures"},
+  {"slug": "cleanup", "title": "Cleanup with defer"},
+  {"slug": "json", "title": "JSON"},
+  {"slug": "capabilities", "title": "Services and capabilities"},
+  {"slug": "concurrency", "title": "Tasks and concurrency"},
+  {"slug": "tests", "title": "Tests"}
+]

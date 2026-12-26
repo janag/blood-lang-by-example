@@ -1,0 +1,47 @@
+{
+  "intro": "A function gives a name to a piece of work. You write the type of each parameter and of the result, so a reader sees what goes in and what comes out.",
+  "notes": [
+    {
+      "lines": [
+        1,
+        1
+      ],
+      "text": "The namespace for this file."
+    },
+    {
+      "lines": [
+        3,
+        5
+      ],
+      "text": "`square` takes a `u64` and returns a `u64`. The last expression, `n * n`, is the result."
+    },
+    {
+      "lines": [
+        7,
+        9
+      ],
+      "text": "`if` gives a value, like any expression. Both branches must have the same type, because the function has one result type."
+    },
+    {
+      "lines": [
+        11,
+        13
+      ],
+      "text": "A function can call itself. `factorial` stops when `n` is 1 or less. If it did not stop, it would run for ever."
+    },
+    {
+      "lines": [
+        15,
+        17
+      ],
+      "text": "`priv` means only this package can use `say`. It is a small helper that prints a line. `needs` and `fails` say what it uses and what can go wrong."
+    },
+    {
+      "lines": [
+        19,
+        25
+      ],
+      "text": "`main` calls each function. `${...}` puts the result of a call into text. `?` stops `main` if a print fails."
+    }
+  ]
+}
