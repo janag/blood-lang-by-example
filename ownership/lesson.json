@@ -6,42 +6,42 @@
         3,
         5
       ],
-      "text": "`mut n` lets the function change the caller's value. The caller must also write `mut`, so a change is never a surprise."
+      "text": "`mut n` borrows the caller's variable for writing, so `n += 1` changes the caller's `visits`, not a copy. The caller must also write `mut` at the call, so every write through a parameter is visible where the function is called."
     },
     {
       "lines": [
         7,
         9
       ],
-      "text": "A plain parameter is a read-only borrow. The function looks at the value, and the caller keeps it."
+      "text": "A plain parameter is a read borrow. `shout` can read `text`, but it cannot write it or move it out. The caller keeps the value."
     },
     {
       "lines": [
         11,
         13
       ],
-      "text": "`move` hands the value over for good. The caller cannot use it again, because the function now owns it."
+      "text": "`move names` takes ownership. `count` owns the `Vec` and frees it when the function returns. The caller cannot use the value again: the compiler refuses it with `use_after_move`."
     },
     {
       "lines": [
         20,
         22
       ],
-      "text": "`bump(mut visits)` changes `visits` itself. The output shows `2`."
+      "text": "`bump(mut visits)` passes `visits` itself, so the call changes it. Blood infers `u64` for `visits` from the `bump` call. The output is `visits is 2`."
     },
     {
       "lines": [
         24,
         26
       ],
-      "text": "`shout` only borrows `name`, so `name` still works after the call."
+      "text": "`shout(name)` is a read borrow, so `name` is still usable after the call. The output is `still have Kit`."
     },
     {
       "lines": [
         28,
         31
       ],
-      "text": "`clone` makes a copy first. Then `move team` gives the original away. The copy, `backup`, still works. If you used `team` after the move, the program would not compile."
+      "text": "The type `Vec<str>` is written because the literal `[\"Kit\", \"Ada\"]` is an array, `[str; 2]`, not a `Vec`. `team.clone()` makes a second owner, `backup`. `count(move team)` then gives `team` away. Using `team` after that is refused with `use_after_move`. `backup` is still usable."
     }
   ]
 }

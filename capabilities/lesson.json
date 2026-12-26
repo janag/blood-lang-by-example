@@ -1,12 +1,12 @@
 {
-  "intro": "A service is a promise, such as \"something can greet\". A layer is one way to keep that promise. A function lists the services it uses after `needs`. You can swap the layer without changing the function, for example to use a fake in a test.",
+  "intro": "A service names a set of operations, such as \"greet\". A layer is one implementation of a service. A function names the services it uses after `needs`. You can swap the layer without changing the function, for example to use a fake in a test.",
   "notes": [
     {
       "lines": [
         3,
         5
       ],
-      "text": "A `service` lists what can be done (`greet`), but not how. `default Greeter.Plain` is the layer to use when you do not choose one."
+      "text": "A `service` lists the operations (`greet`) but not how they work. `default Greeter.Plain` is the layer used when you do not `provide` one."
     },
     {
       "lines": [

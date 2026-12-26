@@ -1,5 +1,5 @@
 {
-  "intro": "A task is a piece of work that can run next to other work. On a computer with many cores, tasks run at the same time. In the browser they run one after another, but the code is the same.",
+  "intro": "A task is a piece of work that can run next to other work. With a thread pool on a computer with many cores, tasks run at the same time. On WebAssembly, in the browser, they run one after another, but the code is the same.",
   "notes": [
     {
       "lines": [
@@ -13,7 +13,7 @@
         12,
         12
       ],
-      "text": "`provide { std.tasks.PoolTasks }` chooses how tasks run. It works like the layers in lesson 14. Inside the block, tasks are ready to use."
+      "text": "`provide { std.tasks.PoolTasks }` chooses how tasks run: a pool of threads. `main` provides it, so `main` leaves `std.tasks.Tasks` out of its `needs`. It works like the layers in lesson 14."
     },
     {
       "lines": [
@@ -27,7 +27,7 @@
         16,
         20
       ],
-      "text": "`fork` starts a task. `scope` waits for every task inside it before it ends. `join_ok` gets a task's result."
+      "text": "`fork` starts a task. `scope` waits for every task inside it before it ends. `join_ok` gets the result of a task that cannot fail."
     },
     {
       "lines": [

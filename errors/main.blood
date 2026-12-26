@@ -1,6 +1,6 @@
 namespace errors
 
-@derive(Copy, Show)
+@derive(Show)
 pub struct TooBig { pub n: u64 }
 
 pub fn check(n: u64) -> u64 fails { TooBig } {

@@ -1,33 +1,33 @@
 {
-  "intro": "Every Blood program starts at a function named `main`. This one prints one line and exits. It also shows two words you will see in every lesson: `needs` and `fails`.",
+  "intro": "Every Blood program starts at a function named `main`. This one prints one line and exits. It also shows what sets Blood apart: a function signature lists the services it `needs` and the failures it `fails` with. Blood also has no imports: every name outside the current namespace is written as a full path.",
   "notes": [
     {
       "lines": [
         1,
         1
       ],
-      "text": "A `namespace` is the name of this file's group of code. Other files use it to find what is inside."
+      "text": "`namespace hello` sets the namespace for the definitions in this file. Blood has no imports. Code in another namespace names a public definition by its full path, such as `hello.greet`."
     },
     {
       "lines": [
         3,
         5
       ],
-      "text": "`greet` returns a `str` (text). The last expression is the result, so there is no `return` and no semicolon."
+      "text": "`greet` returns a `str` (text). Its signature has no `needs` and no `fails`: it uses no service and cannot fail. The last expression is the result, so there is no `return` and no semicolon."
     },
     {
       "lines": [
         7,
         7
       ],
-      "text": "`main` is where the program starts. `needs` lists the outside things it uses: here, the terminal (`Stdio`). `fails` lists what can go wrong: here, a write error."
+      "text": "`main` is where the program starts. `needs { std.sys.Stdio }` names the service it uses: standard input and output. Anything outside the program is a service that the signature must name. `fails { std.sys.IoError }` names the failure it can raise. The compiler refuses a failure that the signature does not name."
     },
     {
       "lines": [
         8,
         9
       ],
-      "text": "`write_out` prints the text. The `?` means: if the write fails, stop and return that error. If it works, the program exits with code 0."
+      "text": "`std.sys.Stdio.write_out` is a full path: namespace `std.sys`, service `Stdio`, function `write_out`. `greet` is in the same namespace as `main`, so it is written bare. `?` passes a failure up: if the write fails, `main` raises the `IoError`. If `main` returns normally, the exit status is 0."
     }
   ]
 }

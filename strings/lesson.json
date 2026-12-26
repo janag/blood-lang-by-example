@@ -13,7 +13,7 @@
         12,
         14
       ],
-      "text": "`len()` counts bytes, not letters. For plain English the two are the same. `[$clean]` puts a value inside a string."
+      "text": "`len()` counts bytes, not letters. For plain English the two are the same. In a string, `$clean` inserts a variable and `${clean.len()}` inserts any expression."
     },
     {
       "lines": [
@@ -48,7 +48,7 @@
         28,
         31
       ],
-      "text": "`push` adds text to the end of a `str`. The `title` variable grows to `Tour of Blood`."
+      "text": "`push` adds text to the end of a `str`. `title` is a `let` variable, so it can change. It grows to `Tour of Blood`."
     }
   ]
 }

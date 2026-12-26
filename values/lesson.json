@@ -1,54 +1,68 @@
 {
-  "intro": "`let` gives a name to a value. Blood works out most types for you, and you can write a type when you want to be exact.",
+  "intro": "`let` binds a name to a value. Blood infers the type from the value or from how the variable is used. Write a type when nothing else fixes it.",
   "notes": [
     {
       "lines": [
         1,
         1
       ],
-      "text": "The namespace for this file."
+      "text": "`namespace values` sets the namespace for the definitions that follow, to the end of the file. Public names here are `values.banner` and `values.main`."
     },
     {
       "lines": [
         3,
+        3
+      ],
+      "text": "`pub fn banner` exports a function. It takes two `str` parameters and one `u64`, an unsigned 64-bit integer (0 to 2^64 - 1), and returns a `str`. Every parameter needs a written type. A function with no `-> T`, like `main`, returns `()`."
+    },
+    {
+      "lines": [
+        4,
+        4
+      ],
+      "text": "`let next = year + 1` binds `next`. Blood infers `u64`: `year` is a `u64`, so the literal `1` is a `u64` too."
+    },
+    {
+      "lines": [
+        5,
         6
       ],
-      "text": "`banner` takes two `str` values and a `u64` (a whole number, 0 or more), and returns a `str`. In a string, `$name` inserts a value and `${...}` inserts a calculation."
+      "text": "The last expression of a function is its return value. In a string, `$name` inserts a variable and `${expr}` inserts any expression whose type has `Show`, for example `${year + 1}`. The `\\n` is a newline."
     },
     {
       "lines": [
         8,
         8
       ],
-      "text": "The same `main` as lesson 1: it uses the terminal and can fail to write."
+      "text": "The same `main` as lesson 1. `needs { std.sys.Stdio }` names the service it uses: standard input and output. `fails { std.sys.IoError }` names the failure it can raise."
     },
     {
       "lines": [
         9,
         11
       ],
-      "text": "`let` makes a variable. Blood sees that the first two are text, so they need no type. The third has a type written out: `u64`, an unsigned 64-bit number."
-    },
-    {
-      "lines": [
-        12,
-        12
-      ],
-      "text": "Print what `banner` returns. `?` stops `main` if the write fails."
+      "text": "Each `let` binds a variable. Blood infers `str` for `language` and `creator` from their text. It infers `u64` for `year`: the call `banner(language, creator, year)` on line 13 needs a `u64`, so the literal `2026` is a `u64`. No type is written."
     },
     {
       "lines": [
         13,
-        14
+        13
       ],
-      "text": "A variable can change: `count += 1`. There is no `let mut`. Every `let` variable can change."
+      "text": "`banner` is in this namespace, so it is written bare. `std.sys.Stdio.write_out` is in another, so it is written as a full path. `write_out` writes the `str` that `banner` returns. `?` passes a failure up: if the write fails, `main` raises the `IoError`."
     },
     {
       "lines": [
         15,
         16
       ],
-      "text": "`$count` puts the new value into the string. The output shows `2`."
+      "text": "`let count: u64 = 1` writes the type. Nothing else fixes the type of the literal `1`, so without `: u64` `blood check` refuses it with `untyped_literal`. A `let` variable can be assigned again: `count += 1` is `count = count + 1`. Blood has no `let mut`."
+    },
+    {
+      "lines": [
+        18,
+        19
+      ],
+      "text": "`$count` inserts the current value of `count`, so the output is `count is 2`. Line 19 closes `main`."
     }
   ]
 }

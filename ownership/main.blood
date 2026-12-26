@@ -5,7 +5,7 @@ pub fn bump(mut n: u64) {
 }
 
 pub fn shout(text: str) -> str {
-    "${text}!"
+    "$text!"
 }
 
 pub fn count(move names: Vec<str>) -> u64 {
@@ -17,7 +17,7 @@ priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let visits: u64 = 1
+    let visits = 1
     bump(mut visits)
     say("visits is $visits")?
 
@@ -32,7 +32,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 
 test "bump adds one" {
-    let n: u64 = 4
+    let n = 4
     bump(mut n)
     assert n == 5
 }

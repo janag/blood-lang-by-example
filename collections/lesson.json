@@ -6,14 +6,14 @@
         3,
         9
       ],
-      "text": "`[u64]` is a borrowed view of a list: the function can read it but not keep it. `for x in xs` visits each item, and `sum += x` adds it to the total."
+      "text": "`[u64]` is a borrowed view of a list: the function can read it but not keep it. `for x in xs` visits each item, and `sum += x` adds it to the total. Blood infers that `sum` is a `u64`."
     },
     {
       "lines": [
         16,
         17
       ],
-      "text": "`Vec<u64>` is a list of numbers. It starts from the list `[90, 72, 85]`. `push` adds one more item at the end."
+      "text": "`Vec<u64>` is a growable list of numbers. The type is written because `[90, 72, 85]` is an array until you say it is a `Vec`. `push` adds one more item at the end."
     },
     {
       "lines": [
@@ -27,7 +27,7 @@
         24,
         26
       ],
-      "text": "A `Map<str, u64>` pairs a text key with a number. `insert` adds a pair, such as `kit` and `36`."
+      "text": "A `Map<str, u64>` pairs a text key with a number. The type is written because `Map.new()` alone does not say the key and value types. `insert` adds a pair, such as `kit` and `36`."
     },
     {
       "lines": [

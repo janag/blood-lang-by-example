@@ -13,7 +13,7 @@
         13,
         14
       ],
-      "text": "`parse_u64` turns text into a number. It fails if the text is not a number. `?` passes that failure up, so `main` lists the failures in `fails`."
+      "text": "`std.num.parse_u64` turns text into a `u64`. It fails with `std.Malformed` if the text is not a number, and with `std.Overflow` if the number is too big for a `u64`. `?` passes the failure up, so `main` names both in `fails`."
     },
     {
       "lines": [
@@ -27,7 +27,7 @@
         19,
         23
       ],
-      "text": "`clamp` keeps a value inside a range: 140 becomes 100. `max` picks the larger value. The `: u64` tells Blood the type of the number."
+      "text": "`clamp` keeps a value inside a range: 140 becomes 100. `max` picks the larger value. A bare `140` has no type of its own in these calls, so `: u64` gives `score` its type. Without it the compiler reports `untyped_literal`. The same goes for `small`."
     },
     {
       "lines": [

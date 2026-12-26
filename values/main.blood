@@ -8,10 +8,13 @@ pub fn banner(language: str, creator: str, year: u64) -> str {
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     let language = "Blood"
     let creator = "Kit Langton"
-    let year: u64 = 2026
+    let year = 2026
+
     std.sys.Stdio.write_out(banner(language, creator, year))?
+
     let count: u64 = 1
     count += 1
+
     std.sys.Stdio.write_out("count is $count\n")?
 }
 

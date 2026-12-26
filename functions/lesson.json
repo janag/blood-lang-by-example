@@ -1,12 +1,12 @@
 {
-  "intro": "A function gives a name to a piece of work. You write the type of each parameter and of the result, so a reader sees what goes in and what comes out.",
+  "intro": "A function gives a name to a piece of work. You write the type of every parameter. You write `-> T` when the function returns a value, so a reader sees what goes in and what comes out.",
   "notes": [
     {
       "lines": [
         1,
         1
       ],
-      "text": "The namespace for this file."
+      "text": "Every item below, up to the next `namespace` line or the end of the file, belongs to the namespace `functions`."
     },
     {
       "lines": [
@@ -34,14 +34,14 @@
         15,
         17
       ],
-      "text": "`priv` means only this package can use `say`. It is a small helper that prints a line. `needs` and `fails` say what it uses and what can go wrong."
+      "text": "`priv` hides `say` from other packages. It is a small helper that prints a line. `needs` names the service it uses, and `fails` names the failure it can raise."
     },
     {
       "lines": [
         19,
         25
       ],
-      "text": "`main` calls each function. `${...}` puts the result of a call into text. `?` stops `main` if a print fails."
+      "text": "`main` calls each function. `${...}` puts the result of a call into text. `?` passes a failed print up to the caller, so `main` lists `std.sys.IoError` in `fails`."
     }
   ]
 }

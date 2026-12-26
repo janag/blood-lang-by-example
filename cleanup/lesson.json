@@ -13,14 +13,14 @@
         14,
         16
       ],
-      "text": "`defer say(\"close\")?` waits until `work` ends. It then runs on every path, success or failure. Use it for things that must always close."
+      "text": "`defer say(\"close\")?` waits until `work` ends. It then runs on a normal end, on `return`, and when a failure leaves the function. A trap skips it. Use it for things that must always close."
     },
     {
       "lines": [
         17,
         17
       ],
-      "text": "`errdefer` runs only if `work` ends with an error. Cleanup code has nowhere to send its own error, so `?? ()` ignores it."
+      "text": "`errdefer` runs only if `work` ends with a failure. It cannot fail itself, so `?? ()` ignores a failed print."
     },
     {
       "lines": [
@@ -41,7 +41,7 @@
         25,
         30
       ],
-      "text": "With code `7`, `approve` fails. The output is `open`, `rolled back`, `close`. Then `catch` handles the error and prints the code."
+      "text": "With code `7`, `approve` fails. The output is `open`, `rolled back`, `close`. Then `catch` handles `Rejected` and prints the code. `_ => ?` passes any other failure, such as `std.sys.IoError`, up to the caller."
     }
   ]
 }

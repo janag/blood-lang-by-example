@@ -9,7 +9,7 @@ priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    let step: u64 = 10
+    let step = 10
     say("twice from 1 is ${twice(1, { n => n + step })}")?
 
     let scores: Vec<u64> = [90, 45, 72, 30]

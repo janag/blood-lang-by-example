@@ -1,6 +1,5 @@
 namespace matching
 
-@derive(Copy)
 pub enum Coin {
     Penny
     Nickel

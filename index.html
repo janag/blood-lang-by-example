@@ -32,7 +32,7 @@
   p code { background:var(--card); padding:.1em .35em; border-radius:4px; }
   #lessons { padding-left:1.5rem; } #lessons li { margin:.4rem 0; font-size:1.1rem; }
   .intro { margin:0 0 .5rem; }
-  .row { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); gap:2.5rem; align-items:stretch; margin-top:1rem; }
+  .row { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:2.5rem; align-items:stretch; margin-top:1rem; }
   .panel { display:flex; flex-direction:column; }
   .panel #out { flex:1; }
   @media (max-width:800px) { .row { grid-template-columns:1fr; gap:1rem; } }
@@ -78,8 +78,10 @@
   #out { padding:1rem; min-height:1.5em; } #out.err { color:var(--err); }
   #out:empty::before { content:"Output appears here."; color:var(--mut); }
   .titlebar { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-  .vt { padding:.25rem .8rem; border:1px solid var(--card); border-radius:6px; background:transparent; color:var(--fg); cursor:pointer; font-size:.85rem; }
-  .vt:hover, .vt[aria-pressed="true"] { background:var(--card); }
+  .vtbox { display:flex; align-items:baseline; gap:.75rem; }
+  .vt { padding:.3rem .9rem; border:1px solid var(--mut); border-radius:6px; background:var(--bg); color:var(--fg); cursor:pointer; font-size:.85rem; font-weight:500; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .vt:hover { border-color:var(--acc); color:var(--acc); }
+  .vt[aria-pressed="true"] { background:var(--card); border-color:var(--acc); color:var(--acc); }
   .solo-only { display:none; }
   .row.solo { grid-template-columns:1fr; }
   .row.solo > .left { display:none; }
@@ -288,7 +290,9 @@ async function showLesson(i) {
   const prev = lessons[i - 1], next = lessons[i + 1];
   const row = el("div", { class: "row" });
   const vt = el("button", { class: "vt", title: "Hide the notes and show each one as a tooltip" }, "Code only");
+  const vtHint = el("span", { class: "meta" });
   const setSolo = (on) => {
+    vtHint.textContent = on ? "Hover a line to read its note. Click a line to pin it." : "Code only: full-width code, notes appear when you hover a line.";
     row.classList.toggle("solo", on);
     vt.setAttribute("aria-pressed", String(on));
     localStorage.setItem("solo", on ? "1" : "");
@@ -297,7 +301,7 @@ async function showLesson(i) {
   vt.onclick = () => setSolo(!row.classList.contains("solo"));
   view.replaceChildren(
     el("p", {}, el("a", { href: "#" }, "← All lessons")),
-    el("div", { class: "titlebar" }, el("h2", {}, `${i + 1}. ${lesson.title}`), vt),
+    el("div", { class: "titlebar" }, el("h2", {}, `${i + 1}. ${lesson.title}`), el("span", { class: "vtbox" }, vtHint, vt)),
     row);
   row.append(
       el("div", { class: "left" },

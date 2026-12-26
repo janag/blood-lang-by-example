@@ -13,7 +13,7 @@
         12,
         13
       ],
-      "text": "`{ n => n + step }` is a closure. `n` is its input. It also reads `step` from the code around it, so `twice(1, ...)` gives 21."
+      "text": "`{ n => n + step }` is a closure. `n` is its input. It also reads `step` from the code around it, so `twice(1, ...)` gives 21. Blood infers that `step` is a `u64`, because it is added to a `u64`."
     },
     {
       "lines": [
@@ -34,7 +34,7 @@
         24,
         25
       ],
-      "text": "A closure that uses nothing from outside can be stored in a variable. Its type is `fn(u64) -> u64`. A closure that uses outside values cannot be stored this way."
+      "text": "A closure that uses nothing from outside can be stored in a variable of type `fn(u64) -> u64`. A stored `fn` value cannot capture outside variables."
     }
   ]
 }

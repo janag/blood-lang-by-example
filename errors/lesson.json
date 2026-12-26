@@ -6,14 +6,14 @@
         3,
         8
       ],
-      "text": "`check` can fail, so its signature says `fails { TooBig }`. `fail TooBig { n }` stops the function and returns that error instead of a number. `@derive(Copy, Show)` lets Blood copy and print the error."
+      "text": "`check` can fail, so its signature says `fails { TooBig }`. `fail TooBig { n }` stops the function and raises that error instead of returning a number. `@derive(Show)` lets Blood print the error."
     },
     {
       "lines": [
         14,
         15
       ],
-      "text": "`?` calls `check` and, if it fails, makes `main` stop at once and return the same error. This is why `main` also lists `TooBig` in its `fails`."
+      "text": "`?` calls `check` and, if it fails, raises the same error from `main`. This is why `main` also lists `TooBig` in its `fails`."
     },
     {
       "lines": [

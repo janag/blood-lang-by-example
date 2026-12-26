@@ -4,7 +4,7 @@ priv fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
     std.sys.Stdio.write_out("$text\n")?
 }
 
-@derive(Copy, Show)
+@derive(Show)
 pub struct Rejected { pub code: u64 }
 
 priv fn approve(code: u64) -> u64 fails { Rejected } {
